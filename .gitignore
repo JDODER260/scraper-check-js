@@ -1,0 +1,11 @@
+node_modules/
+dist/
+src/data.ts
+*.tgz
+*.log
+.env
+addresses.bin
+names.json.part
+*.updating
+*.part
+coverage/

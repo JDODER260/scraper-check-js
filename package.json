@@ -1,0 +1,41 @@
+{
+  "name": "scraper-check",
+  "version": "0.1.0",
+  "description": "An \"Are you human?\" page for the visitors who look like scrapers and AI crawlers, and only for them. For node:http, Express and web-standard Request/Response.",
+  "keywords": ["scraper", "bot", "bot-detection", "ai-crawler", "gptbot", "turnstile", "hcaptcha", "recaptcha", "captcha", "middleware", "rate-limit", "robots.txt"],
+  "license": "MIT",
+  "author": "JDODER260",
+  "homepage": "https://github.com/JDODER260/scraper-check-js#readme",
+  "repository": { "type": "git", "url": "git+https://github.com/JDODER260/scraper-check-js.git" },
+  "bugs": { "url": "https://github.com/JDODER260/scraper-check-js/issues" },
+  "engines": { "node": ">=20" },
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/cjs/index.js",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/cjs/index.d.ts",
+  "exports": {
+    ".": {
+      "import": { "types": "./dist/esm/index.d.ts", "default": "./dist/esm/index.js" },
+      "require": { "types": "./dist/cjs/index.d.ts", "default": "./dist/cjs/index.js" }
+    },
+    "./testing": {
+      "import": { "types": "./dist/esm/testing.d.ts", "default": "./dist/esm/testing.js" },
+      "require": { "types": "./dist/cjs/testing.d.ts", "default": "./dist/cjs/testing.js" }
+    },
+    "./package.json": "./package.json"
+  },
+  "bin": { "scraper-check": "dist/esm/bin.js" },
+  "files": ["dist", "CHANGELOG.md", "DISCLAIMER.md"],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "npm run build && node --test tests/*.test.mjs",
+    "prepack": "npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "ioredis": "^6.2.0",
+    "redis": "^6.4.0",
+    "typescript": "^7.1.2"
+  }
+}

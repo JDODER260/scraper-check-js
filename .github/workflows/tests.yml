@@ -1,0 +1,50 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest]
+        node: ["20", "22", "24", "26"]
+        include:
+          - {os: windows-latest, node: "24"}
+          - {os: macos-latest, node: "24"}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with: {node-version: "${{ matrix.node }}"}
+      - run: npm ci
+      - run: npm test
+
+  redis:
+    runs-on: ubuntu-latest
+    services:
+      redis: {image: "redis:8", ports: ["6379:6379"]}
+    env: {REDIS_URL: "redis://localhost:6379/0"}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with: {node-version: "24"}
+      - run: npm ci
+      - run: npm test
+
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with: {node-version: "24"}
+      - run: npm ci
+      - run: npm pack
+      - run: npx --yes publint --strict && npx --yes @arethetypeswrong/cli --profile node16 scraper-check-*.tgz
