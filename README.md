@@ -7,7 +7,9 @@ everybody gets the check instead, so a real person behind a VPN can go on.
 
 **Take the one for your framework**, if there is one. It brings this along:
 [Next.js](https://github.com/JDODER260/next-scraper-check), [Express and NestJS](https://github.com/JDODER260/express-scraper-check),
-[Fastify](https://github.com/JDODER260/fastify-scraper-check), [Koa](https://github.com/JDODER260/koa-scraper-check), [Hono](https://github.com/JDODER260/hono-scraper-check).
+[Fastify](https://github.com/JDODER260/fastify-scraper-check), [Koa](https://github.com/JDODER260/koa-scraper-check), [Hono](https://github.com/JDODER260/hono-scraper-check),
+[SvelteKit](https://github.com/JDODER260/sveltekit-scraper-check), [Astro](https://github.com/JDODER260/astro-scraper-check), [Nuxt](https://github.com/JDODER260/nuxt-scraper-check),
+[React Router and Remix](https://github.com/JDODER260/react-router-scraper-check).
 
 Other languages: Python ([Django](https://github.com/JDODER260/django-scraper-check), [Flask](https://github.com/JDODER260/flask-scraper-check),
 [FastAPI](https://github.com/JDODER260/fastapi-scraper-check), [the rest](https://github.com/JDODER260/scraper-check-python)) and
