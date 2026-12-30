@@ -20,7 +20,7 @@ FILE is JSON with your settings, or a .js or .mjs file whose default export they
 
 export async function readSettings(file: string): Promise<Partial<Settings>> {
   const path = resolve(file);
-  if (!path.endsWith(".json")) return ((await import(pathToFileURL(path).href)) as { default: Partial<Settings> }).default;
+  if (!path.endsWith(".json")) return ((await import(/* webpackIgnore: true */ /* turbopackIgnore: true */ pathToFileURL(path).href)) as { default: Partial<Settings> }).default;
   const found = JSON.parse(await readFile(path, "utf8")) as Partial<Settings>;
   if (found.listsFile) found.listsFile = resolve(dirname(path), found.listsFile); // beside that file, wherever this was started
   return found;

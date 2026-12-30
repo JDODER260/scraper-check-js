@@ -1,13 +1,15 @@
 // Over real sockets, and as somebody who installed the package would use it.
 import assert from "node:assert/strict";
+import { writeFileSync } from "node:fs";
 import { createServer, request } from "node:http";
 import { createRequire } from "node:module";
+import { join } from "node:path";
 import { test } from "node:test";
 
 import * as esm from "scraper-check";
 import * as testing from "scraper-check/testing";
 
-import { CLOUD, header, HOME, HUMAN, make } from "./helpers.mjs";
+import { CLOUD, folder, header, HOME, HUMAN, make } from "./helpers.mjs";
 
 const { BROWSER } = testing;
 const CSP = "default-src 'self'";
@@ -76,6 +78,9 @@ test("Request and Response", async () => {
 test("with require, and the helpers for tests of your own", async () => {
   const cjs = createRequire(import.meta.url)("scraper-check");
   assert.deepEqual(Object.keys(cjs).sort(), Object.keys(esm).sort());
+  const file = join(folder(), "settings.mjs");
+  writeFileSync(file, "export default { pagesAMinute: 5 };");
+  for (const { readSettings } of [cjs, esm]) assert.deepEqual(await readSettings(file), { pagesAMinute: 5 });
   for (const { ScraperCheck } of [cjs, esm]) {
     const check = new ScraperCheck(await testing.testSettings(), testing.testParts);
     const comes = (address) => check.check({ method: "GET", target: "/", https: true, remote: "127.0.0.1", headers: { ...BROWSER, "x-real-ip": address }, native: null });

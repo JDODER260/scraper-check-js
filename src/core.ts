@@ -375,6 +375,7 @@ export class ScraperCheck<Native = any> {
     const address = parseAddress(text);
     if (!address) return null;
     const isOn = await this.isOn();
+    await this.lists.refresh(); // for what they say, also when the check is off
     const never = this.#letThrough(address, agent);
     const reason = never ? "" : await this.#onAList(address, agent);
     const answer = !isOn ? "no: the check is off, or has no keys or no lists"

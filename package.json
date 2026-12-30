@@ -1,6 +1,6 @@
 {
   "name": "scraper-check",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "An \"Are you human?\" page for the visitors who look like scrapers and AI crawlers, and only for them. For node:http, Express and web-standard Request/Response.",
   "keywords": ["scraper", "bot", "bot-detection", "ai-crawler", "gptbot", "turnstile", "hcaptcha", "recaptcha", "captcha", "middleware", "rate-limit", "robots.txt"],
   "license": "MIT",

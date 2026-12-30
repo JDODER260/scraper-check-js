@@ -320,6 +320,9 @@ test("commands", async () => {
   assert.match((await run("explain", CLOUD))[1], /yes: Rented server/);
   assert.match((await run("explain", GOOGLE))[1], /never: a search/);
   assert.equal((await run("explain", "junk"))[0], 1);
+  delete process.env.SCRAPER_CHECK_SITE_KEY; // the check is off, but the lists still say the same
+  assert.match((await run("explain", CLOUD))[1], /On the lists as: cloud[^]*Asked: no/);
+  process.env.SCRAPER_CHECK_SITE_KEY = "a";
   assert.match((await run("kept-about", HOME, "--delete"))[1], /Nothing is kept/);
   assert.equal((await run("report"))[0], 0);
   assert.equal((await run("--config", "nothing.json", "report"))[0], 2);

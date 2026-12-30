@@ -5,6 +5,8 @@ An **"Are you human?" page for the visitors who look like scrapers and AI crawle
 Most people never see it. A visitor who does ticks a box once and isn't asked again for 12 hours. **No address is ever blocked**:
 everybody gets the check instead, so a real person behind a VPN can go on.
 
+**Next.js?** Take [next-scraper-check](https://github.com/JDODER260/next-scraper-check).
+
 Python? There is one for [Flask](https://github.com/JDODER260/flask-scraper-check), [Django](https://github.com/JDODER260/django-scraper-check)
 and [the rest](https://github.com/JDODER260/scraper-check-python).
 

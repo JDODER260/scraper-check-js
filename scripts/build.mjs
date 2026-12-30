@@ -23,4 +23,10 @@ rmSync(join(root, "dist"), { recursive: true, force: true });
 for (const project of ["tsconfig.json", "tsconfig.cjs.json"]) {
   execFileSync(process.execPath, [tsc, "-p", join(root, project)], { stdio: "inherit" });
 }
+// TypeScript makes a require of import() in CommonJS, and that can't read a settings file that is an ES module.
+const cli = join(root, "dist/cjs/cli.js");
+const before = readFileSync(cli, "utf8");
+const after = before.replace(/Promise\.resolve\(`\$\{(.+)\}`\)\.then\(s => __importStar\(require\(s\)\)\)/, "import(/* webpackIgnore: true */ /* turbopackIgnore: true */ $1)");
+if (before === after) throw new Error("dist/cjs/cli.js isn't what this expects");
+writeFileSync(cli, after);
 writeFileSync(join(root, "dist/cjs/package.json"), '{ "type": "commonjs" }\n');
