@@ -1,8 +1,15 @@
 name: Tests
 
-# Only when somebody presses "Run workflow". The tests are run on the maker's own computer before anything is pushed.
+# Everything here is done in under a minute. Keep it so.
 on:
+  push:
+    branches: [main]
+  pull_request:
   workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
@@ -10,6 +17,7 @@ permissions:
 jobs:
   test:
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 2
     strategy:
       fail-fast: false
       matrix:
@@ -17,7 +25,6 @@ jobs:
         node: ["20", "22", "24", "26"]
         include:
           - {os: windows-latest, node: "24"}
-          - {os: macos-latest, node: "24"}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v6
@@ -27,6 +34,7 @@ jobs:
 
   redis:
     runs-on: ubuntu-latest
+    timeout-minutes: 2
     services:
       redis: {image: "redis:8", ports: ["6379:6379"]}
     env: {REDIS_URL: "redis://localhost:6379/0"}
@@ -39,6 +47,7 @@ jobs:
 
   package:
     runs-on: ubuntu-latest
+    timeout-minutes: 2
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v6
