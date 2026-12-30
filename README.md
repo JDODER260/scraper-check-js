@@ -5,10 +5,13 @@ An **"Are you human?" page for the visitors who look like scrapers and AI crawle
 Most people never see it. A visitor who does ticks a box once and isn't asked again for 12 hours. **No address is ever blocked**:
 everybody gets the check instead, so a real person behind a VPN can go on.
 
-**Next.js?** Take [next-scraper-check](https://github.com/JDODER260/next-scraper-check).
+**Take the one for your framework**, if there is one. It brings this along:
+[Next.js](https://github.com/JDODER260/next-scraper-check), [Express and NestJS](https://github.com/JDODER260/express-scraper-check),
+[Fastify](https://github.com/JDODER260/fastify-scraper-check), [Koa](https://github.com/JDODER260/koa-scraper-check), [Hono](https://github.com/JDODER260/hono-scraper-check).
 
-Python? There is one for [Flask](https://github.com/JDODER260/flask-scraper-check), [Django](https://github.com/JDODER260/django-scraper-check)
-and [the rest](https://github.com/JDODER260/scraper-check-python).
+Other languages: Python ([Django](https://github.com/JDODER260/django-scraper-check), [Flask](https://github.com/JDODER260/flask-scraper-check),
+[FastAPI](https://github.com/JDODER260/fastapi-scraper-check), [the rest](https://github.com/JDODER260/scraper-check-python)) and
+[C# / .NET](https://github.com/JDODER260/scraper-check-dotnet).
 
 ## Set it up
 
